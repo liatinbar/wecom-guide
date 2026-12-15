@@ -107,10 +107,17 @@ m.innerHTML=`<h1 tabindex="-1">${s.h}</h1>${s.b}<div class="opts"></div>`;
 for(const [t,to,x={}] of s.o){const b=document.createElement('button');b.type='button';b.className='opt'+(x.main?' main':'');if(x.i){b.classList.add('rich');b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[x.i]}</svg><span><strong>${t}</strong><small>${x.d}</small></span>`}else b.textContent=t;b.onclick=()=>to==='copy'?copy(b):go(to,x);m.querySelector('.opts').append(b)}
 if(cur==='help')document.getElementById('sum').textContent=summary();
 document.getElementById('back').hidden=!hist.length}
-function go(to,x={}){hist.push({cur,dev,tried:[...tried],reason});if(x.reset){dev=null;tried=[];reason='';hist=[]}
-if(x.dev)dev=x.dev;if(x.did&&!tried.includes(x.did))tried.push(x.did);if(x.why)reason=x.why;cur=to;show()}
+// Measurement: events go to dataLayer. Google Tag Manager loads only on wecom's own site, so the draft link sends nothing.
+// Events carry topic, device, step and reason from fixed lists. No personal details.
+const GTM='GTM-PMH9CVLP';
+window.dataLayer=window.dataLayer||[];
+if(/(^|\.)we-com\.co\.il$/.test(location.hostname)&&!document.querySelector('script[src*="googletagmanager.com/gtm.js"]')){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id='+GTM;document.head.append(g)}
+let topic='';
+function track(event){dataLayer.push({event,guide_topic:topic,guide_device:dev||'',guide_step:cur,guide_reason:cur==='help'?reason:''})}
+function go(to,x={}){if(cur==='home')topic=to==='n1'?'internet':'esim';const starting=cur==='home';hist.push({cur,dev,tried:[...tried],reason});if(x.reset){dev=null;tried=[];reason='';hist=[]}
+if(x.dev)dev=x.dev;if(x.did&&!tried.includes(x.did))tried.push(x.did);if(x.why)reason=x.why;cur=to;show();if(starting)track('guide_start');if(to!=='home')track(to==='done'?'guide_solved':to==='help'?'guide_need_agent':'guide_step')}
 function show(){render();scrollTo(0,0);document.querySelector('h1').focus()}
-async function copy(b){try{await navigator.clipboard.writeText(summary());b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(document.getElementById('sum'));b.textContent='הסיכום מסומן, אפשר להעתיק'}}
+async function copy(b){track('guide_copy_summary');try{await navigator.clipboard.writeText(summary());b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(document.getElementById('sum'));b.textContent='הסיכום מסומן, אפשר להעתיק'}}
 document.getElementById('back').onclick=()=>{({cur,dev,tried,reason}=hist.pop());show()};
 render();
 </script>
