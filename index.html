@@ -10,7 +10,7 @@
 :root{--red:#FF3D00;--red-d:#C93000;--navy:#1F2E3B;--muted:#5C6670;--line:#E1E3E6;--shadow:0 1px 3px rgba(31,46,59,.08)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--red);color:var(--navy);font:400 16px/1.55 Rubik,Arial,sans-serif}
-.wrap{max-width:512px;margin:0 auto;padding:48px 16px 32px}
+.wrap{max-width:512px;margin:0 auto;padding:32px 16px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
 header{position:relative;display:flex;justify-content:center;margin-bottom:16px}
 .logo{height:72px;width:auto;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -41,7 +41,7 @@ b{font-weight:700}
 pre{white-space:pre-wrap;font:inherit;background:#F4F5F6;border-radius:10px;padding:14px;margin:16px 0}
 a{color:var(--red-d);font-weight:500}
 footer{color:#fff;font-size:19px;font-weight:700;text-align:center;margin-top:16px}
-@media(max-width:480px){.wrap{padding-top:28px}main{padding:24px 18px}.logo{height:64px}}
+@media(max-width:480px){main{padding:24px 18px}.logo{height:64px}}
 @media(prefers-reduced-motion:reduce){.opt{transition:none}}
 </style>
 </head>
