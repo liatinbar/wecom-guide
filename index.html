@@ -42,7 +42,7 @@ ol>li{counter-increment:n}
 ol>li::before{content:counter(n)}
 ul>li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);top:.7em;margin-top:-4px;inset-inline-start:0}
 b{font-weight:700}
-[dir=ltr]{white-space:nowrap}
+[dir=ltr],.nw{white-space:nowrap}
 .note,pre{background:var(--soft);border-radius:12px;padding:16px;margin:0 0 24px}
 pre{white-space:pre-wrap;font:inherit}
 .ask{font-size:19px;font-weight:700;margin:0;padding-top:24px;border-top:1px solid var(--line)}
@@ -120,7 +120,7 @@ a2:()=>({h:'מתחברים לרשת בחו״ל',b:stk('Roaming')+'<p class="ask"
 n2:()=>({h:'כמה בדיקות מהירות',b:list(['מכבים את ה-Wi-Fi.','מוודאים שהנתונים הסלולריים פועלים.','יש לכם יותר מקו טלפון אחד? מכבים כל קו אחר מלבד זה של wecom.','מפעילים מצב טיסה לכמה דקות ואז מכבים אותו.','מנסים לפתוח אתר או אפליקציה.'])+'<div class="note">המדריך ימשיך לעבוד גם כשאין אינטרנט. רק אל תסגרו או תרעננו את הדף.</div><p class="ask">עכשיו זה עובד?</p>',o:[['כן, עובד','done'],['עדיין לא','n3',{did:'כיבוי Wi-Fi וקווים אחרים, בדיקת נתונים סלולריים ומצב טיסה'}]]}),
 n3:()=>devices('איזה טלפון יש לכם?','n4'),
 n4:()=>({h:'מגדירים את החיבור לאינטרנט',b:'<p>ההגדרה נקראת APN, והיא מחברת את הטלפון לאינטרנט של wecom. <b>אם אתם בשיחה, סיימו אותה קודם.</b> אי אפשר להגדיר את זה בזמן שיחה.</p>'+list([...APN[dev],'מפעילים מצב טיסה ומכבים אותו.'])+'<p>השמות בתפריט יכולים להיות קצת שונים אצלכם. לא מוצאים? חפשו APN בחיפוש של ההגדרות.</p><p class="ask">עכשיו זה עובד?</p>',o:[['כן, עובד','done'],['עדיין לא',RESET[dev]?'n5':'help',{did:'הגדרת APN',why:'אין גלישה אחרי הגדרת APN'}],['אין לי אפשרות להוסיף או לשנות APN','help',{why:'אין אפשרות לערוך APN במכשיר'}]]}),
-n5:()=>({h:'ניסיון אחרון: איפוס הגדרות רשת',b:'<p>התמונות והאפליקציות נשארות. סיסמאות Wi-Fi ומכשירי Bluetooth שמורים עלולים להימחק, אז כדאי שהסיסמה תהיה לידכם.</p>'+list(RESET[dev].map(x=>`<b>${x}</b>`))+'<div class="note">בוחרים רק באיפוס הגדרות <b>רשת</b>, לא באיפוס של כל הטלפון.</div><p>אחרי האיפוס בודקים שה-APN עדיין <b dir="ltr">we</b>. אם הוא נמחק, מגדירים אותו שוב.</p><p class="ask">עכשיו זה עובד?</p>',o:[['כן, עובד','done'],['צריך להגדיר שוב APN','n4'],['עדיין לא','help',{did:'איפוס הגדרות רשת',why:'אין גלישה אחרי הגדרת APN ואיפוס רשת'}],['לא רוצה לאפס','help',{why:'אין גלישה אחרי הגדרת APN'}]]}),
+n5:()=>({h:'איפוס הגדרות רשת',b:'<p>התמונות והאפליקציות נשארות. סיסמאות Wi-Fi ומכשירי Bluetooth שמורים עלולים להימחק, אז כדאי שהסיסמה תהיה לידכם.</p>'+list(RESET[dev].map(x=>`<b>${x}</b>`))+'<div class="note">בוחרים רק באיפוס הגדרות <b>רשת</b>, לא באיפוס של כל הטלפון.</div><p>אחרי האיפוס בודקים שה-APN עדיין <b dir="ltr">we</b>. אם הוא נמחק, מגדירים אותו שוב.</p><p class="ask">עכשיו זה עובד?</p>',o:[['כן, עובד','done'],['צריך להגדיר שוב APN','n4'],['עדיין לא','help',{did:'איפוס הגדרות רשת',why:'אין גלישה אחרי הגדרת APN ואיפוס רשת'}],['לא רוצה לאפס','help',{why:'אין גלישה אחרי הגדרת APN'}]]}),
 e1:()=>({h:'קוד ה-QR הגיע אליכם למייל?',b:'<p>זה ריבוע שחור-לבן ש-wecom שלחה לכתובת המייל שמסרתם.</p>',o:[['כן, הוא אצלי','e2'],['לא מצאתי אותו','e1b'],['כבר סרקתי אותו, וזה לא הצליח','help',{why:'קוד ה-QR כבר נסרק וההתקנה לא הושלמה'}]]}),
 e1b:()=>({h:'מחפשים את הקוד',b:list(['בודקים בתיקיית הספאם ובתיקיית קידומי המכירות.','מחפשים במייל את המילה wecom.','בודקים גם בכתובות מייל אחרות שלכם.'],'ul'),o:[['מצאתי','e2'],['הוא לא הגיע','help',{why:'קוד ה-QR לא התקבל במייל'}]]}),
 e2:()=>({h:'לפני שסורקים',b:list(['פותחים את הקוד על <b>מסך אחר</b>: מחשב, טאבלט או טלפון נוסף.','מחברים את הטלפון ל-Wi-Fi.','מסיימים שיחות. אי אפשר לסרוק באמצע שיחה.','משאירים את הסים הישן במקום. אם יש לכם eSIM קודם, לא מוחקים אותו עדיין.'],'ul')+'<div class="note">כל קוד מיועד לטלפון אחד ולמספר אחד.</div>',o:[['הכול מוכן','e3',{main:1}]]}),
@@ -133,7 +133,7 @@ done:()=>({h:'מעולה, מסודר!',b:'<p>כיביתם Wi-Fi או קו נוס
 help:()=>({h:'מכאן נציג ימשיך איתכם',b:'<p>העתיקו את הסיכום ושלחו לנציג, כדי שלא תצטרכו להתחיל מהתחלה.</p><pre id="sum"></pre>',o:[['העתקת הסיכום','copy',{main:1}],['להתחיל מחדש','home',{reset:1}]]})};
 function summary(){return 'מה קרה: '+reason+(dev?'\nטלפון: '+(DEV[dev]||'אנדרואיד'):'')+(tried.length?'\nמה כבר ניסיתי: '+tried.join(', '):'')}
 function render(){const s=S[cur](),m=document.getElementById('main');m.className=/<[ou]l|<pre/.test(s.b)?'':'short';
-m.innerHTML=`<h1 tabindex="-1">${s.h}</h1>${s.b}<div class="opts"></div>`;
+m.innerHTML=`<h1 tabindex="-1">${s.h}</h1>${s.b.replace(/(ה-)?Wi-Fi/g,'<span class="nw">$&</span>')}<div class="opts"></div>`;
 for(const [t,to,x={}] of s.o){const b=document.createElement('button');b.type='button';b.className='opt'+(x.main?' main':'');if(x.i){b.classList.add('rich');b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[x.i]}</svg><span><strong>${t}</strong><small>${x.d}</small></span>`}else b.textContent=t;b.onclick=()=>to==='copy'?copy(b):go(to,x);m.querySelector('.opts').append(b)}
 if(cur==='help')document.getElementById('sum').textContent=summary();
 document.getElementById('back').hidden=!hist.length}
